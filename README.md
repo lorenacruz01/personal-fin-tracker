@@ -10,29 +10,30 @@ Projeto de portfólio que mostra uma **arquitetura 3-tier** com .NET, EF Core, P
 
 ## Arquitetura
 
-### 3 tiers (camadas físicas)
+O sistema roda em **3 tiers** (lugares físicos) e o código é organizado em **4 layers** (camadas lógicas). Cada layer depende apenas da que está logo abaixo.
 
 ```
-Apresentação         Aplicação                Dados
-React SPA      →     ASP.NET Core Web API  →  PostgreSQL
-(navegador)          (servidor)               (servidor de banco)
+┌─ Tier de apresentação (navegador) ──────────┐
+│  Presentation   React + TypeScript          │
+└───────────────────────┬─────────────────────┘
+                        │ HTTP / JSON
+┌─ Tier de aplicação (servidor) ──────────────┐
+│  Api            ASP.NET Core Web API        │
+│  Business       regras de negócio           │
+│  DataAccess     EF Core                     │
+└───────────────────────┬─────────────────────┘
+                        │
+┌─ Tier de dados ─────────────────────────────┐
+│  PostgreSQL                                 │
+└─────────────────────────────────────────────┘
 ```
 
-| Tier | Responsabilidade |
-|---|---|
-| **Apresentação** | Telas e interação com o usuário (React + TypeScript) |
-| **Aplicação** | Expõe a API HTTP e executa as regras de negócio (.NET) |
-| **Dados** | Armazena as informações (PostgreSQL) |
-
-### Layers do tier de aplicação (camadas lógicas)
-
-Dentro da API, o código é dividido em três projetos, e cada um depende apenas do que está logo abaixo:
-
-| Layer | Responsabilidade |
-|---|---|
-| **Api** | Porta de entrada HTTP: endpoints, DTOs e validação de entrada |
-| **Business** | Regras de negócio e cálculos |
-| **DataAccess** | Acesso ao banco: EF Core, entidades, migrations e repositórios |
+| Layer | Tier | Responsabilidade |
+|---|---|---|
+| **Presentation** | Apresentação | Telas e interação com o usuário |
+| **Api** | Aplicação | Porta de entrada HTTP: endpoints, DTOs e validação de entrada |
+| **Business** | Aplicação | Regras de negócio e cálculos |
+| **DataAccess** | Aplicação | Acesso ao banco: entidades, migrations e repositórios |
 
 ## Principais funções
 
