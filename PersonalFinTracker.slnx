@@ -1,4 +1,10 @@
 <Solution>
+	<Folder Name="/Solution Items/">
+		<File Path=".editorconfig" />
+		<File Path="Directory.Build.props" />
+		<File Path="Directory.Packages.props" />
+		<File Path="global.json" />
+	</Folder>
 	<Folder Name="/src/">
 		<Project Path="src/PersonalFinTracker.Api/PersonalFinTracker.Api.csproj" />
 		<Project Path="src/PersonalFinTracker.Business/PersonalFinTracker.Business.csproj" />
