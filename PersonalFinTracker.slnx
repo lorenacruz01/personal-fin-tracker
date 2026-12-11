@@ -1,0 +1,7 @@
+<Solution>
+	<Folder Name="/src/">
+		<Project Path="src/PersonalFinTracker.Api/PersonalFinTracker.Api.csproj" />
+		<Project Path="src/PersonalFinTracker.Business/PersonalFinTracker.Business.csproj" />
+		<Project Path="src/PersonalFinTracker.DataAccess/PersonalFinTracker.DataAccess.csproj" />
+	</Folder>
+</Solution>
