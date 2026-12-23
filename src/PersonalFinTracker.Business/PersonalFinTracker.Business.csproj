@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<ItemGroup>
+		<ProjectReference Include="..\PersonalFinTracker.DataAccess\PersonalFinTracker.DataAccess.csproj" />
+	</ItemGroup>
+
+</Project>
